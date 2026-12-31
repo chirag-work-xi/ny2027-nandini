@@ -24,7 +24,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
 
     body {
       background-color: var(--paper);
@@ -34,9 +34,13 @@
       background-size: 28px 28px;
       color: var(--ink);
       font-family: 'Patrick Hand', cursive, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
+      width: 100%;
       position: relative;
     }
+
+    section, .container { overflow-x: clip; max-width: 100%; }
 
     /* Right-edge lacy scalloped border */
     body::after {
@@ -192,10 +196,10 @@
 
     .hero-heart-doodle {
       position: absolute;
-      left: -46px;
+      left: -22px;
       top: 40%;
       font-family: 'Dancing Script', cursive;
-      font-size: 44px;
+      font-size: 38px;
       font-weight: 700;
       color: var(--pink);
       transform: rotate(-16deg);
@@ -203,9 +207,9 @@
     }
     .hero-rays {
       position: absolute;
-      right: -38px;
+      right: -18px;
       top: 10%;
-      width: 58px;
+      width: 48px;
       pointer-events: none;
     }
     @keyframes wobble {
