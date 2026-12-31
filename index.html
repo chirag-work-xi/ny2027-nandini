@@ -748,31 +748,33 @@
       </div>
 
       <div class="song-card-box">
-        <div style="font-size:1.15rem;color:var(--ink-soft);">Pick a song to play while you scroll our year &#127926;</div>
+        <div style="font-size:1.2rem;color:var(--ink);font-weight:600;margin-bottom:4px;">&#127926; I Wanna Be Yours &mdash; Arctic Monkeys</div>
+        <div style="font-size:0.95rem;color:var(--ink-soft);margin-bottom:14px;">Press play below, then scroll through our memories together &#128151;</div>
 
-        <div class="song-option active" data-idx="0" onclick="selectAndPlay(0)">
-          <div class="song-play-dot" id="dot-0">&#9654;</div>
-          <div style="flex:1;min-width:0;">
-            <div class="title">Gallan Teri Mitthiyan</div>
-            <div class="sub">Soft acoustic · Night-sky vibe · 0:14</div>
-          </div>
+        <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:#120d1a;box-shadow:0 8px 20px rgba(0,0,0,0.18);">
+          <iframe
+            id="ytPlayer"
+            width="100%"
+            height="100%"
+            src="https://www.youtube.com/embed/fJLQCf4mFP0?rel=0&modestbranding=1&enablejsapi=1"
+            title="I Wanna Be Yours - Arctic Monkeys"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            style="display:block;width:100%;height:100%;border:0;">
+          </iframe>
         </div>
 
-        <div class="song-option" data-idx="1" onclick="selectAndPlay(1)">
-          <div class="song-play-dot" id="dot-1" style="background:var(--berry)">&#9654;</div>
-          <div style="flex:1;min-width:0;">
-            <div class="title">I Wanna Be Yours</div>
-            <div class="sub">Arctic Monkeys · Dreamy · 0:28</div>
-          </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button class="btn-scrap secondary" style="padding:8px 16px;font-size:1rem;" onclick="selectAndPlay(0)">
+            &#9654; Quick Audio Preview (0:28)
+          </button>
+          <a href="#wrapup" class="btn-scrap" style="text-decoration:none;padding:8px 20px;font-size:1rem;">Scroll our memories &darr;</a>
         </div>
 
         <div class="lyric-strip">
-          <small>Synced Lyric</small>
-          <p id="inlineLyric">Tap a song above to start the magic ✨</p>
-        </div>
-
-        <div style="margin-top:16px;text-align:center;">
-          <a href="#wrapup" class="btn-scrap" style="text-decoration:none;">Scroll our 2026 Wrap Up &darr;</a>
+          <small>I Wanna Be Yours</small>
+          <p id="inlineLyric">&ldquo;I just wanna be yours...&rdquo;</p>
         </div>
       </div>
     </div>
@@ -962,18 +964,8 @@
       wreath.appendChild(div);
     });
 
-    // Music player + synced lyrics
+    // Music player — single featured song: I Wanna Be Yours (Arctic Monkeys)
     const SONGS = [
-      {
-        title: 'Gallan Teri Mitthiyan',
-        src: './assets/song_1.mp3',
-        cues: [
-          { t: 0.0, text: 'Gallan teri mitthiyan...' },
-          { t: 2.2, text: 'main sari raat sunta jaaun...' },
-          { t: 7.0, text: 'Nazar na lag jaye...' },
-          { t: 9.8, text: 'pyar saare jag se chhupaun...' },
-        ],
-      },
       {
         title: 'I Wanna Be Yours',
         src: './assets/song_2.mp3',
@@ -996,20 +988,16 @@
     const inlineLyric = document.getElementById('inlineLyric');
 
     function selectAndPlay(idx) {
-      currentSong = idx;
-      document.querySelectorAll('.song-option').forEach((el, i) => {
-        el.classList.toggle('active', i === idx);
-        document.getElementById(`dot-${i}`).innerHTML = i === idx ? '&#10074;&#10074;' : '&#9654;';
-      });
-      audio.src = SONGS[idx].src;
+      currentSong = 0;
+      audio.src = SONGS[0].src;
       audio.currentTime = 0;
       audio.play().catch(() => {});
       vinyl.classList.add('spinning');
       fp.classList.add('visible');
-      fpTitle.textContent = SONGS[idx].title;
+      fpTitle.textContent = SONGS[0].title;
       fpPlayBtn.innerHTML = '&#10074;&#10074;';
-      inlineLyric.textContent = SONGS[idx].cues[0].text;
-      fpLyric.textContent = SONGS[idx].cues[0].text;
+      inlineLyric.textContent = SONGS[0].cues[0].text;
+      fpLyric.textContent = SONGS[0].cues[0].text;
     }
 
     function togglePlay() {
